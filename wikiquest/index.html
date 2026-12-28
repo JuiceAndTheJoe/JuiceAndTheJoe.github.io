@@ -1,340 +1,95 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WikiQuest - UX Case Study | Jose Velasquez</title>
-    <link rel="stylesheet" href="wikiquest.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
-  </head>
-  <body>
-    <div class="home-button-container">
-      <a href="/" class="home-link">
-        <img
-          src="../web/knas_liten.png"
-          alt="Return to Homepage"
-          class="spin-on-hover"
-        />
-        <span class="hover-text">Take me back!</span>
-      </a>
-    </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WikiQuest — UX case study by Jose Velasquez</title>
+<link rel="stylesheet" href="wikiquest.css">
+<script defer src="round.js"></script>
+</head>
+<body id="top">
+<header>
+<details class="menu" onclick="if(event.target.closest('a')) this.open=false"><summary aria-label="Main menu">☰</summary><nav><a href="/">Portfolio</a><a href="#round">Practice round</a><a href="#guess">Gameplay</a>
+<a href="#result">Answer feedback</a>
+<a href="#score">Statistics and rankings</a>
+<a href="#notes">Development</a>
+<a href="#references">References</a>
+<a href="#links">External links</a></nav></details>
+<a class="brand" href="#top">
+<svg viewBox="0 0 52 52" width="50" height="50" aria-hidden="true">
+<defs><radialGradient id="stone" cx=".35" cy=".29" r=".72"><stop stop-color="#fff"/><stop offset=".65" stop-color="#ddd"/><stop offset="1" stop-color="#898989"/></radialGradient></defs>
+<circle cx="26" cy="26" r="25" fill="url(#stone)"/>
+<path stroke="#888" stroke-width=".7" fill="none" d="M5 13Q26 21 47 13M2 32Q26 40 50 32M19 2Q10 25 19 50M34 2Q42 25 34 50M11 45Q26 49 41 45"/>
+<g font-family="serif" text-anchor="middle" fill="#222"><text x="26" y="31" font-size="17">W</text><text x="8" y="28" font-size="11">Ω</text><text x="44" y="27" font-size="11">文</text><text x="26" y="13" font-size="12">Я</text><text x="26" y="45" font-size="11">Q</text></g></svg>
+<span>WikiQuest<small>The Trivia Game</small></span></a>
+<form class="search" action="https://en.wikipedia.org/wiki/Special:Search" role="search"><input type="search" name="search" placeholder="Search Wikipedia" aria-label="Search Wikipedia" required><button>Search</button></form>
+<a href="/">Jose Velasquez</a>
+</header>
+<form id="round" hidden aria-labelledby="appeal">
+<button type="button" id="dismiss" aria-label="Close practice round">×</button>
+<div class="letter">
+<strong id="appeal">Dear reader, please don’t scroll past this.</strong>
+<p>My biography is missing one tiny detail. <mark>My name.</mark> If you can spare a guess today, I can finally stop introducing myself as “citation needed”.</p>
+<p><b>Who am I?</b> <span id="clue" aria-live="polite"></span></p>
+</div>
+<div class="pledge">
+<div class="bar"><label for="answer">Make a one-time guess</label><span id="lives"></span></div>
+<div class="entry"><input id="answer" maxlength="55" aria-label="Your guess" placeholder="Type a name…" autocomplete="off"><button type="submit">Donate a guess</button></div>
+<p role="status" id="status"></p>
+<div class="tools"><button type="button" id="hint">Use hint (1)</button><button type="button" id="skip">Give up</button></div>
+</div>
+</form>
+<main>
+<nav class="contents"><b>Contents</b><a href="#top">(Top)</a><a href="#round">Practice round</a><a href="#guess">Gameplay</a>
+<a href="#result">Answer feedback</a>
+<a href="#score">Statistics and rankings</a>
+<a href="#notes">Development</a>
+<a href="#references">References</a>
+<a href="#links">External links</a></nav>
+<div class="page">
+<h1>WikiQuest</h1>
+<nav class="tabs"><a href="#top">Article</a><a href="#notes">Author’s notes</a><a href="#round">Try demo</a><a href="https://github.com/JuiceAndTheJoe/WikiQuest">View source</a></nav>
+<div class="credit">From the portfolio of <a href="/">Jose Velasquez</a></div>
+<article>
+<aside>
+<h3>WikiQuest</h3>
+<a href="screenshots/feedback.png"><img alt="WikiQuest answer screen" src="screenshots/feedback.png"></a>
+<div class="caption">WikiQuest in a web browser</div>
+<dl><dt>Genre</dt><dd>Trivia</dd><dt>Platform</dt><dd>Web browser</dd><dt>UI/UX lead</dt><dd><a href="/">Jose Velasquez</a></dd><dt>Institution</dt><dd><a href="#course">KTH Royal Institute of Technology</a></dd><dt>Website</dt><dd><a href="https://iprog-project-c443f.web.app">Play WikiQuest ↗</a></dd></dl>
 
-    <div class="container">
-      <!-- Hero Section -->
-      <section class="hero">
-        <h1>WikiQuest</h1>
-        <p class="tagline">A Wikipedia trivia game</p>
-        <p class="role">UX Design & Interface Development</p>
-        <a
-          href="https://iprog-project-c443f.web.app"
-          target="_blank"
-          class="play-button"
-        >
-          <i class="fas fa-gamepad"></i> Play Now
-        </a>
-      </section>
+</aside>
+<p><b>WikiQuest</b> is a browser-based <a href="https://en.wikipedia.org/wiki/Trivia">trivia</a> game in which players identify famous people from clues drawn from <a href="https://en.wikipedia.org/wiki/Wikipedia">Wikipedia</a> biographies. Players can spend a hint to reveal more information or risk a life by guessing a name.</p>
+<p>The game was developed as a group project at <a href="https://en.wikipedia.org/wiki/KTH_Royal_Institute_of_Technology">KTH Royal Institute of Technology</a> for the course <a href="https://www.kth.se/student/kurser/kurs/DH2642?l=en"><i>DH2642 Interaction Programming and the Dynamic Web</i></a>.<sup><a href="#course">[1]</a></sup> I led the team’s interface design and implemented the visual feedback for each round.</p>
+<section id="guess"><h2>Gameplay</h2>
+<p>The hearts tell you how many chances you have left. The hint count sits right on the button where you spend it. Once you run out, the button goes gray. You can try that in the <a href="#round">practice round</a>.</p>
+<p>When you finally remember the name, a stray letter shouldn’t cost you a life. The game accepts small typos and ignores capitalization. You can also use <kbd>Tab</kbd> to move between controls without reaching for the mouse.</p><figure><a href="screenshots/lives-hints.png"><img src="screenshots/lives-hints.png" alt="WikiQuest game showing lives, hints and the score sidebar"></a><figcaption>The game interface with the score and available hints.</figcaption></figure></section>
+<section id="result"><h2>Answer feedback</h2>
+<p>Green for a hit, red for a miss, gray for a skip. The color gives you the verdict first. Then you get the face, the name and the points before the pop-up dismisses itself.</p>
+<figure><a href="screenshots/feedback.png"><img loading="lazy" src="screenshots/feedback.png" alt="Correct answer with a portrait and points earned"></a><figcaption>Feedback following a correct answer.</figcaption></figure>
+<details><summary>Streak animation</summary><img width="200" loading="lazy" src="screenshots/streak.gif" alt="An electric border lights up around the streak multiplier"><p>Consecutive hits increase your multiplier. I used ElectricBorder to draw attention to the reward as the multiplier climbs.</p></details></section>
+<section id="score"><h2>Statistics and rankings</h2>
+<p>How did I do against my last run? How did I do against everyone else? We gave each question its own view. My favorite detail is tucked into the question breakdown. You can follow a missed answer all the way back to Wikipedia.</p>
+<details><summary>Compare this run with your overall stats</summary><a href="screenshots/stats.png"><img loading="lazy" src="screenshots/stats.png" alt="Compare this run with your overall stats"></a></details>
+<details><summary>Find your place on the global leaderboard</summary><a href="screenshots/leaderboard.png"><img loading="lazy" src="screenshots/leaderboard.png" alt="Find your place on the global leaderboard"></a></details>
+<details><summary>Look up a missed answer on Wikipedia</summary><a href="screenshots/wikipedia-link.png"><img loading="lazy" src="screenshots/wikipedia-link.png" alt="Look up a missed answer on Wikipedia"></a></details>
+</section>
+<section id="notes"><h2>Development</h2>
+<p>I spent a lot of time tweaking <a href="https://en.wikipedia.org/wiki/Material_Design">Material UI</a> components so the changing background could show through. I also adapted four components from <a href="https://www.reactbits.dev/">React Bits</a> for our <a href="https://en.wikipedia.org/wiki/React_(software)">React</a> app. ColorBends handles the background, SplitText and TrueFocus animate the title, and ElectricBorder celebrates a streak.</p>
+<p>Did I enjoy making that border light up? Absolutely. You can trust me, the very impartial designer.</p>
+<p>This was the biggest group project I’d worked on by my third year. A merge conflict in <code>Game.jsx</code> could mean a couple of hours of troubleshooting together. Even with everyone comfortable using GitHub on their own, working on the same files was a different skill.</p>
+<p><a href="https://en.wikipedia.org/wiki/Redux_(JavaScript_library)">Redux</a> managed game state. <a href="https://en.wikipedia.org/wiki/Firebase">Firebase</a> handled sign-in and saved progress. The Wikipedia API supplied the clues.</p>
+</section><section id="references"><h2>References</h2><p id="course">[1] KTH · <a href="https://www.kth.se/student/kurser/kurs/DH2642?l=en">DH2642 Interaction Programming and the Dynamic Web</a>, drawing on <a href="https://www.kth.se/student/kurser/kurs/DH1622">DH1622 Human-Computer Interaction</a>.</p></section>
 
-      <!-- Overview -->
-      <section class="section">
-        <h2>Overview</h2>
-        <p>
-          WikiQuest is a celebrity guessing game that challenges players to
-          identify famous people based on Wikipedia clues. Built with React and
-          Material UI, with Redux for state management and Firebase for
-          authentication and data persistence, the game pulls data from the
-          Wikipedia API. This project was developed as part of
-          <a
-            href="https://www.kth.se/student/kurser/kurs/DH2642?l=en"
-            target="_blank"
-            >DH2642 Interaction Programming and the Dynamic Web</a
-          >
-          at KTH Royal Institute of Technology. As the UX lead for this project,
-          I focused on creating an engaging, intuitive experience that keeps
-          players informed and motivated throughout their gameplay session.
-        </p>
-      </section>
+<section id="links"><h2>External links</h2><ul><li><a href="https://iprog-project-c443f.web.app">Play WikiQuest</a></li><li><a href="https://github.com/JuiceAndTheJoe/WikiQuest">Source code on GitHub</a></li></ul></section>
+</article></div>
+<details class="appearance" open><summary>Appearance</summary>
+<fieldset><legend>Text</legend><label><input type="radio" name="Text" value="Small" > Small</label><label><input type="radio" name="Text" value="Standard" checked> Standard</label><label><input type="radio" name="Text" value="Large" > Large</label></fieldset>
+<fieldset><legend>Width</legend><label><input type="radio" name="Width" value="Standard" checked> Standard</label><label><input type="radio" name="Width" value="Wide" > Wide</label></fieldset>
+<fieldset><legend>Color</legend><label><input type="radio" name="Color" value="Automatic" > Automatic</label><label><input type="radio" name="Color" value="Light" checked> Light</label><label><input type="radio" name="Color" value="Dark" > Dark</label></fieldset>
+</details>
+</main>
+<footer><a href="/">Return to portfolio</a> · <a href="#top">Back to top</a></footer>
+</body></html>
 
-      <!-- Personal Reflections -->
-      <section class="section">
-        <h2>Personal Reflections</h2>
 
-        <div class="terminal-window">
-          <div class="terminal-header">
-            <div class="terminal-buttons">
-              <span class="terminal-btn red"></span>
-              <span class="terminal-btn yellow"></span>
-              <span class="terminal-btn green"></span>
-            </div>
-            <span class="terminal-title">reflections.md</span>
-          </div>
-          <div class="terminal-body">
-            <pre
-              class="markdown-content"
-            ><span class="md-h2">## My Role: UI/UX Lead</span>
 
-This project was created within the scope of a university course where we were divided into teams.
-I was the main responsible for <span class="md-bold">UI/UX</span> in my team, which made me responsible of finding and implementing
-3rd party components from <a href="https://www.reactbits.dev/" target="_blank" class="md-link">ReactBits</a>:
-
-  <span class="md-bullet">-</span> <span class="md-code">ColorBends</span>     <span class="md-comment">// dynamic gradient backgrounds that shift based on game state</span>
-  <span class="md-bullet">-</span> <span class="md-code">SplitText</span>      <span class="md-comment">// animated letter-by-letter title reveals</span>
-  <span class="md-bullet">-</span> <span class="md-code">ElectricBorder</span> <span class="md-comment">// glowing animated borders for streak multipliers</span>
-  <span class="md-bullet">-</span> <span class="md-code">TrueFocus</span>      <span class="md-comment">// attention-grabbing 'WikiQuest' title with blur effects</span>
-
-I created the JSX files and implemented them in our project, crediting the original source I found them from.
-
-Apart from these components, I mainly worked with tweaking and adding to the <span class="md-code">MaterialUI</span> components
-we decided to use, making them transparent, colorful and more visually pleasing, while making use of the
-usability heuristics we have gotten familiar with in our Human-Computer Interaction course (<a href="https://www.kth.se/student/kurser/kurs/DH1622" target="_blank" class="md-link">DH1622</a>).
-
-<span class="md-blockquote">&gt; The result: a very good, intuitive and interesting user interface, that makes the app experience
-not only usable, but also rewarding and interesting. <span class="md-italic">— if you ask me, the very impartial designer</span></span>
-
-<span class="md-divider">---</span>
-
-<span class="md-h2">## Working with Git</span>
-
-This is not my first time using Git for a group project, but it is definitely the <span class="md-bold">biggest project</span>
-I have worked with up until my third year of university. For our particular team, this was manageable
-because all members were pretty experienced with developing and using GitHub privately.
-
-<span class="md-code-block">$ git merge feature-branch</span>
-<span class="md-code-block"><span class="md-error">CONFLICT (content): Merge conflict in src/components/Game.jsx</span></span>
-<span class="md-code-block"><span class="md-success">// We always managed to fix it after a couple hours of collaborative troubleshooting</span></span>
-
-A valuable lesson in teamwork and version control — I feel like I have a much better understanding
-of how to use Git in a team setting after this project.
-
-<span class="md-divider">---</span>
-
-<span class="md-h2">## Overall Experience</span>
-
-I liked this process! This is the biggest, most 'palpable' project we have done up until now.
-This course showed me the ropes in terms of <span class="md-bold">industry standards</span> and <span class="md-bold">best practices</span> for developing
-interactive, responsive web apps. It fits my interests well and I'm glad I had a project group that
-shared my vision and goals.
-          </div>
-        </div>
-      </section>
-
-      <!-- UX Features -->
-      <section class="section">
-        <h2>UX Design Principles</h2>
-        <p>
-          The interface was designed following established Human-Computer
-          Interaction principles to ensure users always feel in control and
-          informed about their progress.
-        </p>
-      </section>
-
-      <!-- Lives & Hints -->
-      <div class="ux-feature">
-        <span class="hci-principle">Visibility & Affordance</span>
-        <h3>Lives & Hints System</h3>
-        <p>
-          Heart and hint icons provide immediate visual feedback of available
-          resources. The "USE HINT" button displays the remaining count,
-          ensuring users always know their current state before making
-          decisions. The sidebar keeps score, question count, and accuracy
-          visible at all times, so players never have to wonder how they're
-          doing.
-        </p>
-        <img
-          src="screenshots/lives-hints.png"
-          alt="Lives and hints interface showing hearts, score, and hint button"
-        />
-      </div>
-
-      <!-- Feedback -->
-      <div class="ux-feature">
-        <span class="hci-principle">Immediate Feedback</span>
-        <h3>Dynamic Response System</h3>
-        <p>
-          Every guess triggers instant visual feedback: green for correct, red
-          for incorrect and gray for skipped guesses. The modal reveals the
-          answer, points earned, and the celebrity's photo, closing the feedback
-          loop and reinforcing learning. Users immediately understand the
-          consequence of their action without ambiguity.
-        </p>
-        <img
-          src="screenshots/feedback.png"
-          alt="Correct answer feedback showing celebrity name and points earned"
-        />
-      </div>
-
-      <!-- Streak -->
-      <div class="ux-feature ux-feature--image-right">
-        <div class="ux-feature__content">
-          <span class="hci-principle">Visual Rewards</span>
-          <h3>Streak Animation</h3>
-          <p>
-            Animated electric effects and higher multipliers celebrate
-            consecutive correct answers, creating an engaging feedback loop that
-            motivates players to maintain their momentum. The visual reward
-            reinforces positive behavior patterns and adds an element of
-            excitement that makes players want to keep their streak alive.
-          </p>
-        </div>
-        <div class="ux-feature__media">
-          <img
-            src="screenshots/streak.gif"
-            alt="Animated streak counter with electric effects"
-          />
-        </div>
-      </div>
-
-      <!-- Stats -->
-      <div class="ux-feature">
-        <span class="hci-principle">Help Users Recognize & Recover</span>
-        <h3>Performance Analytics</h3>
-        <p>
-          End-game statistics display accuracy, best streak, time metrics, and
-          historical performance. This data empowers players to identify
-          improvement areas and track progress over multiple sessions. By
-          showing both current game stats and overall statistics side by side,
-          users can contextualize their performance and set personal goals.
-        </p>
-        <img
-          src="screenshots/stats.png"
-          alt="Game statistics screen showing detailed performance metrics"
-        />
-      </div>
-
-      <!-- Leaderboard -->
-      <div class="ux-feature">
-        <span class="hci-principle">Social Proof & Motivation</span>
-        <h3>Global Leaderboard</h3>
-        <p>
-          Community statistics and player rankings create social motivation.
-          Users can see their position relative to others, with highlighted
-          personal stats providing context for their performance within the
-          community. The leaderboard transforms individual play into a shared
-          experience.
-        </p>
-        <img
-          src="screenshots/leaderboard.png"
-          alt="Leaderboard showing player rankings and community statistics"
-        />
-      </div>
-
-      <!-- Wikipedia Link -->
-      <div class="ux-feature">
-        <span class="hci-principle">User Control & Freedom</span>
-        <h3>Source Attribution</h3>
-        <p>
-          Direct links to Wikipedia articles let curious players explore
-          further. This transforms incorrect answers into learning
-          opportunities, supporting the educational aspect of the game
-          experience. Users maintain control over their learning journey and can
-          dive deeper when they choose.
-        </p>
-        <img
-          src="screenshots/wikipedia-link.png"
-          alt="Question breakdown with Wikipedia link for learning more"
-        />
-      </div>
-
-      <!-- Error Prevention -->
-      <div class="ux-feature ux-feature--text-only">
-        <span class="hci-principle">Error Prevention</span>
-        <h3>Forgiving Input</h3>
-        <p>
-          Simple textbox-based input reduces the chance of user errors. The
-          system is lenient with small typos and capitalization differences,
-          allowing players to focus on knowledge rather than precise typing.
-          This forgiveness reduces frustration and keeps gameplay flowing
-          smoothly.
-        </p>
-      </div>
-
-      <!-- Memory Load -->
-      <div class="ux-feature ux-feature--text-only">
-        <span class="hci-principle">Minimal Memory Load</span>
-        <h3>Intuitive Mechanics</h3>
-        <p>
-          Game mechanics are kept simple and intuitive, minimizing cognitive
-          load on players. Users don't need to remember complex rules or
-          procedures—the interface guides them naturally through each
-          interaction, letting them focus entirely on the trivia challenge.
-        </p>
-      </div>
-
-      <!-- Flexibility and Efficiency -->
-      <div class="ux-feature ux-feature--text-only">
-        <span class="hci-principle">Flexibility & Efficiency</span>
-        <h3>Keyboard-First Design</h3>
-        <p>
-          Advanced players can minimize interaction time using standard keyboard
-          shortcuts. Tab navigation allows quick movement between elements, and
-          correct/incorrect pop-ups auto-dismiss to maintain game flow. Players
-          never need to reach for the mouse, keeping them focused on the
-          important interactions.
-        </p>
-      </div>
-
-      <!-- Constraints -->
-      <div class="ux-feature ux-feature--text-only">
-        <span class="hci-principle">Constraints</span>
-        <h3>Guided Interactions</h3>
-        <p>
-          Visual constraints guide users toward valid actions. Grayed-out
-          buttons clearly indicate unavailable options, preventing confusion and
-          accidental clicks. These constraints reduce errors by making the
-          correct path obvious at every step.
-        </p>
-      </div>
-
-      <!-- Links -->
-      <section class="section">
-        <h2>Project Links</h2>
-        <div class="links-section">
-          <a
-            href="https://iprog-project-c443f.web.app"
-            target="_blank"
-            class="link-button primary"
-          >
-            <i class="fas fa-gamepad"></i> Play WikiQuest
-          </a>
-          <a
-            href="https://github.com/JuiceAndTheJoe/WikiQuest"
-            target="_blank"
-            class="link-button secondary"
-          >
-            <i class="fab fa-github"></i> View Source Code
-          </a>
-        </div>
-      </section>
-    </div>
-
-    <!-- Floating Play Button -->
-    <a
-      href="https://iprog-project-c443f.web.app"
-      target="_blank"
-      class="floating-play-button"
-      id="floatingPlayBtn"
-    >
-      <i class="fas fa-gamepad"></i> Play WikiQuest
-    </a>
-
-    <script>
-      const floatingBtn = document.getElementById("floatingPlayBtn");
-
-      window.addEventListener("scroll", () => {
-        const scrollTop = window.scrollY;
-        const windowHeight = window.innerHeight;
-        const docHeight = document.documentElement.scrollHeight;
-        const scrolledFromTop = scrollTop > 300;
-        const nearBottom = scrollTop + windowHeight >= docHeight - 100;
-
-        if (scrolledFromTop && !nearBottom) {
-          floatingBtn.classList.add("visible");
-        } else {
-          floatingBtn.classList.remove("visible");
-        }
-      });
-    </script>
-  </body>
-</html>
