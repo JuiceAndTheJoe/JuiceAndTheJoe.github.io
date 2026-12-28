@@ -1,0 +1,67 @@
+*{box-sizing:border-box}
+body{margin:0;padding:4vh 10px;min-height:100vh;background:#3876ce url(../hills.png) center/cover fixed;font:13px/1.45 Tahoma,Arial,sans-serif;color:#222}
+main{width:min(690px,100%);margin:auto;border:3px solid #0753da;border-top:0;border-radius:8px 8px 2px 2px;background:#ece9d8;box-shadow:2px 4px 12px #0006;overflow:hidden}
+header,nav,footer,.intro,label,.presets,.display{display:flex;align-items:center;gap:8px}
+header{background:linear-gradient(#8abbff,#1c74fb 16%,#0456df 70%,#1d72fc 90%,#0548c5);padding:4px 5px;color:white;font:bold 14px 'Trebuchet MS',Arial;text-shadow:1px 1px #13408a}
+header img{width:18px}
+header a{margin-left:auto;background:linear-gradient(135deg,#ffaf93,#e6431d 60%,#a5250b);color:white;font:bold 19px/19px Arial;text-align:center;border:1px solid white;border-radius:3px;width:22px;text-decoration:none}
+nav,footer{font-size:12px;border-block:1px outset white;padding:3px 8px}
+nav a{color:black;text-decoration:none;padding:2px 5px}
+nav a:hover{background:#316ac5;color:white}
+section{padding:18px 24px;background:white;border:1px inset #eee}
+.intro,footer,label,.presets{justify-content:space-between}
+small{font:bold 12px monospace;color:#345a8f}
+h1{font:bold 46px/1 'Trebuchet MS',Arial;color:#143f90;letter-spacing:-3px;margin:6px 0}
+h1 span{color:#d55610}
+p{margin:6px 0 12px;max-width:470px;font-size:14px}
+.sticker{flex:none;text-align:center;background:#ffdc52;border:3px double #563a15;border-radius:50%;padding:11px 20px;transform:rotate(12deg);font:bold 11px/1.2 monospace;color:#412711}
+.sticker b{font-size:24px}
+.machine{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.scale{background:linear-gradient(#fdfbf4,#c5bfaa);border:2px outset #ddd8c9;padding:12px;box-shadow:1px 2px 2px #0003;border-radius:8px}
+.display,#result{background:#192d24;color:#c5ff76;padding:5px 12px;font:22px monospace;border:2px inset #bbc1a1}
+.display span{font-size:11px;margin-right:auto}
+svg{display:block;background:#e6f4de;width:100%;height:150px}
+.tray{margin:0 -6px 8px;height:13px;background:linear-gradient(white,#aab0b7,#58616c);border-radius:1px 1px 10px 10px}
+#result{text-align:center;font-weight:bold;letter-spacing:2px}
+fieldset{border:1px solid #aeb8c9;border-radius:4px;padding:12px 14px;margin:0}
+legend,summary,.reason b,caption{color:#144ba6;font-weight:bold}
+input,select,button{font:inherit;padding:5px;border:1px solid #7f9db9;background:white;color:black}
+input,select{width:44%}
+input[type=range]{width:100%;margin:7px 0;accent-color:#2874e4}
+label{margin:6px 0}
+button{border:1px solid #16417d;border-radius:3px;background:linear-gradient(white,#e3e1d7);padding:5px 8px;cursor:pointer}
+button:hover{box-shadow:inset 0 0 0 2px #ffc55a}
+.presets{margin-top:12px;gap:4px;flex-wrap:wrap}
+.reason{margin:18px 0;padding:10px 12px;background:#ffffdf;border:1px solid #d5c887}
+.reason p{margin:3px 0;max-width:none}
+summary{cursor:pointer}
+pre{background:#16241b;color:#c5ff76;padding:10px;white-space:pre-wrap}
+table{width:100%;text-align:left;border-collapse:collapse}
+th,td{padding:4px;border:1px solid #ccc}
+@media(max-width:600px){
+body{padding:0}section{padding:12px}.machine{grid-template-columns:1fr;gap:10px}.sticker{display:none}
+svg{height:115px}fieldset{padding:5px 10px}nav{gap:0}h1{font-size:36px}.presets{margin-top:6px}
+}
+nav{flex-wrap:wrap}
+article{line-height:1.55}
+article p,#lab p{max-width:none;margin:10px 0}
+h2{font:bold 20px/1.2 'Trebuchet MS',Arial;color:#143f90;margin:24px 0 10px;padding-bottom:5px;border-bottom:1px solid #b6c7df}
+.sample,.cards{display:flex;text-align:center;gap:6px;margin:14px 0}
+.sample span,.cards div{flex:1;background:#edf4ff;padding:9px 2px;color:#143f90;border:1px solid #aac3e4}
+.sample b,.cards strong{display:block;font:bold 16px/1.6 monospace}
+.sample span:last-child,.cards div:last-child{background:#e5f4ce;color:#274416;border-color:#98b170}
+.cards div:first-child{background:#f3e7fb;color:#592584;border-color:#b89acc}
+.cards div:nth-child(2){background:#fff0d9;color:#753e12;border-color:#dcbb89}
+.experiment{margin:18px 0;background:#f7f9fd}
+.experiment button[aria-pressed=true]{background:#215dba;color:white}
+#boundary{display:block;white-space:pre-line;background:#192d24;color:#c5ff76;padding:10px;margin-top:10px;font:14px/1.6 monospace}
+#votes td:last-child{font-weight:bold}
+#story,#lab{scroll-margin:12px}
+#lab{margin:20px 0 5px}
+@media(max-width:540px){
+.cards{flex-direction:column}
+.cards div{display:flex;justify-content:space-between;padding:6px;align-items:center}
+.cards strong{font-size:13px}
+.experiment{padding:8px}
+.experiment table{font-size:12px}
+}

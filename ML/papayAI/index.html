@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PapayAI · Fruktanalizator 3000</title>
+<link rel="icon" href="../XP-icons/Whistler - Performance.png">
+<link rel="stylesheet" href="fruit.css">
+<script defer src="fruit.js"></script>
+</head>
+<body>
+<main>
+<header><img alt="" src="../XP-icons/Whistler - Performance.png"> PapayAI — Fruktanalizator 3000 <a href="../ML.html" aria-label="Close and return to ML desktop" title="Return to desktop">×</a></header>
+<nav><a href="../ML.html">← ML desktop</a><a href="https://github.com/JuiceAndTheJoe/papayAI">Python source ↗</a><a href="#story">How it works</a><a href="#lab">Training data</a></nav>
+<section>
+<div class="intro">
+<div><small>JOSE VELÁSQUEZ &nbsp; / &nbsp; HIGH SCHOOL &nbsp; / &nbsp; 2020</small>
+<h1>Papay<span>AI</span></h1>
+<p>This was my very first introduction to AI. In 2020, I wrote a Python program called <i>Fruktanalizator 3000</i>. I gave it nine pieces of fruit to learn from. Somehow, not a single papaya made the cut.</p></div>
+<div class="sticker">PLU<br><b>2020</b><br>9 FRUITS</div>
+</div>
+<div class="machine">
+<div class="scale">
+<div class="display"><span>WEIGHT</span><output id="grams"></output> g</div>
+<svg viewBox="0 0 240 152" role="img" aria-label="Fruit on the scale">
+<defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#bfd5bb"/></pattern></defs>
+<rect width="240" height="152" fill="url(#grid)"/>
+<ellipse cx="120" cy="134" rx="74" ry="7" fill="#20402b" opacity=".17"/>
+<g id="fruit"></g>
+</svg>
+<div class="tray"></div>
+<div id="result" aria-live="polite">Starting up…</div>
+</div>
+<div class="controls">
+<fieldset><legend>Build a mystery fruit</legend>
+<label>Weight in grams<input id="weight" type="number" min="1" max="2500" value="70"></label>
+<input aria-label="Weight slider" id="slider" type="range" min="1" max="2500" value="70">
+<label>Skin<select id="skin"><option value="0">Hairy</option><option value="1">Smooth</option></select></label>
+<label>Color<select id="color"><option value="7">Brown</option><option value="8">Purple</option><option value="9">Green</option></select></label>
+</fieldset>
+<div class="presets"><button data-preset="5,1,8">Grape</button><button data-preset="70,0,7">Kiwi</button><button data-preset="1100,1,9">Melon</button><button data-preset="2000,0,8">Chaos!</button></div>
+</div></div>
+<div class="reason"><b>How it picked this fruit</b><p id="path"></p></div>
+<article id="story">
+<h2>How did it know that was a kiwi?</h2>
+<p>Put a hairy, brown, 70 g fruit on the scale. The little screen says <b>KIWI</b>. That feels pretty clever. Now give it smooth, purple skin and leave the weight alone. With the default settings, it still says <b>KIWI</b>. So what did it actually learn?</p>
+<p>The smiling fruit is here for us. My program only gets three numbers. Here’s one line from my original file, with the answer I gave it:</p>
+<div class="sample" aria-label="One training example">
+<span><b>70</b>grams</span><span><b>0</b>hairy</span><span><b>7</b>brown</span><span><b>kiwi</b>answer</span>
+</div>
+<p>The first three values are clues, called <b>features</b>. The answer is the <b>label</b>. I supplied three examples each of grapes, kiwis and watermelons. Learning from examples with answers is called <b>supervised learning</b>.</p>
+<h2>Imagine sorting nine fruit cards</h2>
+<p>Lay the cards out from lightest to heaviest. Where could you put a divider so that every card on one side has the same answer?</p>
+<div class="cards" id="cards"></div>
+<p>My heaviest grape weighed <b>7 g</b>. My lightest kiwi weighed <b>65 g</b>. Halfway between them is <b>36 g</b>. Asking “Does it weigh 36 g or less?” puts all three grapes in a pile of their own.</p>
+<p>That’s how the program builds a <b>decision tree</b>. It tries questions about the clues, keeps a question that makes the piles less mixed, then repeats the process on each mixed pile. The default tree finds another gap between the 90 g kiwi and the 1,030 g watermelon. The halfway point is 560 g.</p>
+<p>Now it can sort all nine cards using weight alone. It never needs to ask about color or skin. <b>I supplied the examples. The computer worked out the questions.</b></p>
+<fieldset class="experiment">
+<legend>Experiment 1 · The one-gram kiwi</legend>
+<p>Keep the skin smooth and purple. Switch between 36 g and 37 g. What do you think one extra gram will do?</p>
+<button data-grams="36">36 g</button> <button data-grams="37">37 g</button>
+<output id="boundary" aria-live="polite"></output>
+</fieldset>
+<p>There’s no rule of nature that says a grape becomes a kiwi at 37 g. In fact, the program never saw a single example between 7 g and 65 g. It had to draw the line somewhere.</p>
+<h2>Three perfect scores. Three different answers.</h2>
+<p>In my tiny sample, every kiwi was hairy, every grape was purple and every watermelon was green. Several questions did an equally good job of separating the cards. What happens if we change which clue wins a tie?</p>
+<fieldset class="experiment">
+<legend>Experiment 2 · Ask three trees</legend>
+<p>All three trees trained on my original nine examples. Give them an ordinary kiwi, then try the two-kilo hairy purple mystery fruit.</p>
+<button data-case="70,0,7">Ordinary kiwi</button> <button data-case="2000,0,8">Chaos!</button>
+<p id="caseName" aria-live="polite"></p>
+<table><thead><tr><th>Preferred clue</th><th>Training score</th><th>Guess</th></tr></thead><tbody id="votes"></tbody></table>
+<p id="verdict"></p>
+</fieldset>
+<p>Here’s where the illusion breaks. The screen says <b>WATERMELON</b> just as boldly for a bizarre purple fruit as it does for a real watermelon. The tree has three possible answers. “I have no idea” isn’t one of them. Even a real papaya would get one of those three labels.</p>
+<h2>What I’d try next</h2>
+<p>AI has come a long way since my high school fruit sorter. The question I’d ask today is still simple. <b>Can it handle fruit it hasn’t seen before?</b></p>
+<p>I’d collect more varieties, including green grapes and smooth-skinned kiwis. Before training, I’d put some labeled fruit aside. Then I’d give the tree those hidden examples and check its guesses against the real answers. That’s a much fairer test than handing it the same nine cards again.</p>
+</article>
+<details id="lab"><summary>Inside the lab · training data and decision tree</summary>
+<p>My Python program used scikit-learn to train the tree and Matplotlib to draw it. This browser version rebuilds the tree from my original files. The score for how mixed a pile is called <b>Gini impurity</b>. A pile containing only grapes scores zero.</p>
+<p>Change the tie-breaker to retrain the scale at the top. The two experiments above keep their own settings.</p>
+<label>Prefer ties by <select id="order"><option value="012">Weight</option><option value="210">Color</option><option value="120">Skin</option></select></label>
+<pre id="tree"></pre>
+<table><caption>Original training examples</caption><thead><tr><th>Weight</th><th>Skin</th><th>Color</th><th>Label</th></tr></thead><tbody id="examples"></tbody></table>
+<p><a href="features.txt">features.txt</a> · <a href="labels.txt">labels.txt</a> · <a href="data.txt">data.txt</a></p>
+<p>My original test file has 12 rows of clues and no answer key. You can see the guesses, but the file alone can’t tell you how many are right.</p><button id="batch">Classify original test file</button><pre id="report" hidden></pre>
+</details>
+</section>
+<footer>Fruktanalizator 3000 <span id="state">Loading data…</span></footer>
+</main>
+</body></html>
