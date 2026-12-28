@@ -1,243 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music | Jose Velasquez</title>
-    <link rel="stylesheet" href="music.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music · Jose Velásquez</title>
+<link rel="stylesheet" href="music.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<script defer src="music.js"></script>
 </head>
 <body>
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <div class="sidebar-logo">
-            <img src="../web/knas_liten.png" alt="Logo">
-            <span>DS Music</span>
-        </div>
-
-        <nav>
-            <ul class="sidebar-nav">
-                <li><a href="/" class=""><i class="fas fa-home"></i> Home</a></li>
-                <li><a href="#" class="active"><i class="fas fa-music"></i> Music</a></li>
-                <li><a href="#released"><i class="fas fa-compact-disc"></i> Released</a></li>
-            </ul>
-        </nav>
-
-        <div class="sidebar-divider"></div>
-        <div class="sidebar-section-title">Your Library</div>
-
-        <div class="sidebar-playlists">
-            <div class="playlist-item active">
-                <div class="playlist-cover"><i class="fas fa-music"></i></div>
-                <div class="playlist-info">
-                    <div class="playlist-name">All Songs</div>
-                    <div class="playlist-meta">20 tracks</div>
-                </div>
-            </div>
-            <div class="playlist-item">
-                <div class="playlist-cover" style="background: linear-gradient(135deg, #f59e0b33, #f59e0b11);"><i class="fas fa-guitar" style="color: #f59e0b;"></i></div>
-                <div class="playlist-info">
-                    <div class="playlist-name">Latin</div>
-                    <div class="playlist-meta">5 tracks</div>
-                </div>
-            </div>
-            <div class="playlist-item">
-                <div class="playlist-cover" style="background: linear-gradient(135deg, #3b82f633, #3b82f611);"><i class="fas fa-snowflake" style="color: #3b82f6;"></i></div>
-                <div class="playlist-info">
-                    <div class="playlist-name">Swedish</div>
-                    <div class="playlist-meta">4 tracks</div>
-                </div>
-            </div>
-            <div class="playlist-item">
-                <div class="playlist-cover" style="background: linear-gradient(135deg, #8b5cf633, #8b5cf611);"><i class="fas fa-microphone" style="color: #8b5cf6;"></i></div>
-                <div class="playlist-info">
-                    <div class="playlist-name">English</div>
-                    <div class="playlist-meta">7 tracks</div>
-                </div>
-            </div>
-            <div class="playlist-item">
-                <div class="playlist-cover" style="background: linear-gradient(135deg, #6b728033, #6b728011);"><i class="fas fa-flask" style="color: #6b7280;"></i></div>
-                <div class="playlist-info">
-                    <div class="playlist-name">Fragments</div>
-                    <div class="playlist-meta">4 tracks</div>
-                </div>
-            </div>
-        </div>
-    </aside>
-
-    <!-- Home Button (Mobile & Desktop FAB) -->
-    <div class="home-fab">
-        <a href="/">
-            <img src="../web/knas_liten.png" alt="Home">
-            <span>Home</span>
-        </a>
-    </div>
-
-    <!-- Main Content -->
-    <main class="main-content">
-        <!-- Header with gradient -->
-        <header class="header-gradient">
-            <div class="header-content">
-                <div class="header-icon">
-                    <i class="fas fa-headphones"></i>
-                </div>
-                <div class="header-info">
-                    <div class="header-type">Collection</div>
-                    <h1 class="header-title">COVERS</h1>
-                    <div class="header-meta">
-                        <span>Jose Velasquez</span>
-                        <span class="dot">•</span>
-                        Guitar covers & recordings
-                        <span class="dot">•</span>
-                        <span id="track-count">20 tracks</span>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <!-- Action bar -->
-        <div class="action-bar">
-            <button class="play-button-large" id="main-play-btn" title="Play">
-                <i class="fas fa-play"></i>
-            </button>
-            <button class="shuffle-btn" id="shuffle-btn" title="Shuffle">
-                <i class="fas fa-random"></i>
-            </button>
-        </div>
-
-        <!-- Demos & Experiments Section -->
-        <section class="content-section">
-            <div class="section-header">
-                <h2 class="section-title">All Covers</h2>
-            </div>
-
-            <!-- Filter pills -->
-            <div class="filter-pills">
-                <button class="filter-pill active" data-genre="all">All</button>
-                <button class="filter-pill" data-genre="latin">Latin</button>
-                <button class="filter-pill" data-genre="swedish">Swedish</button>
-                <button class="filter-pill" data-genre="english">English</button>
-                <button class="filter-pill" data-genre="fragment">Fragments</button>
-            </div>
-
-            <!-- Album grid view -->
-            <div id="album-grid" class="album-grid">
-                <!-- Tracks rendered by JavaScript -->
-            </div>
-
-            <!-- Track list view (initially hidden) -->
-            <div id="track-list" class="track-list" style="display: none;">
-                <div class="track-list-header">
-                    <span>#</span>
-                    <span>Title</span>
-                    <span>Album</span>
-                    <span><i class="far fa-clock"></i></span>
-                </div>
-                <div id="track-list-body">
-                    <!-- Track rows rendered by JavaScript -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Released Section - SoundCloud -->
-        <section id="released" class="content-section soundcloud-section">
-            <div class="section-header">
-                <h2 class="section-title">Released</h2>
-                <a href="https://soundcloud.com" target="_blank" class="section-link">See all on SoundCloud</a>
-            </div>
-
-            <div class="soundcloud-grid">
-                <div class="soundcloud-card">
-                    <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
-                        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1680362358&color=%231DB954&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false">
-                    </iframe>
-                </div>
-                <div class="soundcloud-card">
-                    <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
-                        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1680371169&color=%231DB954&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false">
-                    </iframe>
-                </div>
-                <div class="soundcloud-card">
-                    <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
-                        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1680366543&color=%231DB954&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false">
-                    </iframe>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Bottom Player -->
-    <footer class="bottom-player">
-        <!-- Now playing info -->
-        <div class="now-playing">
-            <div id="player-cover">
-                <div class="now-playing-placeholder">
-                    <i class="fas fa-music"></i>
-                </div>
-            </div>
-            <div class="now-playing-info">
-                <div id="player-title" class="now-playing-title">Select a track</div>
-                <div id="player-artist" class="now-playing-artist">—</div>
-            </div>
-            <div class="now-playing-actions">
-                <button class="like-btn" title="Save to your Liked Songs">
-                    <i class="far fa-heart"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Player controls -->
-        <div class="player-controls-section">
-            <div class="player-buttons">
-                <button class="player-btn" id="shuffle-toggle" title="Shuffle">
-                    <i class="fas fa-random"></i>
-                </button>
-                <button class="player-btn" id="prev-btn" title="Previous">
-                    <i class="fas fa-step-backward"></i>
-                </button>
-                <button class="player-btn play-pause" id="play-pause-btn" title="Play">
-                    <i class="fas fa-play"></i>
-                </button>
-                <button class="player-btn" id="next-btn" title="Next">
-                    <i class="fas fa-step-forward"></i>
-                </button>
-                <button class="player-btn" id="repeat-btn" title="Repeat">
-                    <i class="fas fa-redo"></i>
-                </button>
-            </div>
-            <div class="progress-section">
-                <span id="current-time" class="progress-time">0:00</span>
-                <div class="waveform-wrapper">
-                    <div id="waveform"></div>
-                </div>
-                <span id="total-time" class="progress-time">0:00</span>
-            </div>
-        </div>
-
-        <!-- Extra controls -->
-        <div class="player-extra">
-            <button class="extra-btn" title="Now Playing View">
-                <i class="fas fa-list"></i>
-            </button>
-            <button class="extra-btn" title="Connect to a device">
-                <i class="fas fa-desktop"></i>
-            </button>
-            <div class="volume-section">
-                <button class="extra-btn" id="volume-btn" title="Mute">
-                    <i class="fas fa-volume-up"></i>
-                </button>
-                <div class="volume-slider-wrapper">
-                    <div class="volume-bar" id="volume-bar">
-                        <div class="volume-bar-handle"></div>
-                    </div>
-                    <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="80">
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- WaveSurfer.js -->
-    <script src="https://unpkg.com/wavesurfer.js@7"></script>
-    <script src="music.js"></script>
-</body>
-</html>
+<header>
+<a href="/" class="home" aria-label="Portfolio home" title="Portfolio home"><i class="fas fa-home"></i></a>
+<label class="search"><i class="fas fa-search"></i><input id="query" type="search" aria-label="Search tracks" placeholder="What do you want to play?"></label>
+<a href="/" class="profile"><img src="../media/TG.jpg" alt=""><b>Jose Velásquez</b></a>
+</header>
+<div class="layout">
+<aside>
+<h2><i class="fas fa-book"></i> Your Library</h2>
+<nav id="library" aria-label="Playlists"></nav>
+<button id="released"><i class="fab fa-soundcloud"></i> Released</button>
+</aside>
+<main>
+<section class="hero">
+<div id="cover"></div>
+<div class="details"><b>Playlist</b><h1 id="title">Covers</h1>
+<p id="description">Guitar covers &amp; recordings from my Cakewalk sessions.</p>
+<div class="meta"><img src="../media/TG.jpg" alt=""><strong>Jose Velásquez</strong><span id="stats"></span></div></div>
+</section>
+<div class="content">
+<div class="actions">
+<button class="play" id="start" aria-label="Play playlist"><i class="fas fa-play"></i></button>
+<button data-shuffle aria-label="Shuffle"><i class="fas fa-random"></i></button>
+<button id="save" aria-label="Like current song"><i class="far fa-heart"></i></button>
+<label class="sort"><select id="sort" aria-label="Track order"><option value="default">Playlist order</option><option value="title">Title</option><option value="time">Duration</option></select><i class="fas fa-list"></i></label>
+</div>
+<nav id="filters" aria-label="Filter tracks"></nav>
+<div class="columns"><span>#</span><span>Title</span><span>Collection</span><span></span><i class="far fa-clock" title="Duration"></i></div>
+<div id="songs"></div>
+<div id="releases"><h2>Released on SoundCloud</h2><button id="load-releases">Show 3 releases</button></div>
+</div>
+</main>
+</div>
+<footer>
+<div class="now"><button id="current" aria-label="Show now playing"></button><button id="like" aria-label="Like song"></button></div>
+<div class="transport">
+<div class="buttons">
+<button data-shuffle aria-label="Shuffle"><i class="fas fa-random"></i></button>
+<button id="prev" aria-label="Previous"><i class="fas fa-step-backward"></i></button>
+<button id="toggle" aria-label="Play"><i class="fas fa-play"></i></button>
+<button id="next" aria-label="Next"><i class="fas fa-step-forward"></i></button>
+<button id="repeat" aria-label="Repeat track"><i class="fas fa-redo"></i></button>
+</div>
+<div class="seek"><span id="elapsed">0:00</span><input id="seek" aria-label="Position" type="range" min="0" max="1000" value="0"><span id="duration"></span></div>
+</div>
+<div class="volume">
+<button id="panel" aria-label="Now playing" title="Now playing"><i class="far fa-window-maximize"></i></button>
+<button id="mute" aria-label="Mute"><i class="fas fa-volume-up"></i></button>
+<input id="volume" aria-label="Volume" type="range" min="0" max="100" value="80">
+</div>
+</footer>
+<dialog><button id="close" aria-label="Close">×</button><b>Now playing</b><div id="large"></div><h2 id="playing"></h2>Jose Velásquez
+<button id="dialog-play" aria-label="Play"><i class="fas fa-play"></i></button></dialog>
+<audio preload="none"></audio>
+<div id="error" role="alert" hidden></div>
+</body></html>

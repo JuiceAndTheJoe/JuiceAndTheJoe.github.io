@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jose Velásquez - Personal Website</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="home.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
@@ -12,23 +12,22 @@
   </head>
 
   <body>
-    <div class="container">
-      <div class="left">
-        <div class="content">
-          <h1>About Me</h1>
-          <p>
-            My name is Jose Velásquez (stylized <i>Juice</i> or Jose-William:
-            Velásquez) and I am a Media Technology Engineering student at
-            <a href="https://www.kth.se">KTH Royal Institute of Technology</a>.
-            This is my personal website, a place for my illusions (and
-            delusions) to blossom.
-          </p>
-        </div>
-      </div>
-
-      <div class="right">
-        <div class="text">
-          <h1 class="hello-title" aria-label="Hi, I'm Juice!">
+<main>
+<section id="profile" class="bio" aria-label="About me">
+  <div class="profile">
+    <h2>Jose Velásquez</h2>
+    <p>I study Media Technology Engineering at <a href="https://www.kth.se">KTH</a>. This is my little corner of the internet, where my illusions (and delusions) blossom.</p>
+    <div class="stats"><b>MScEng</b><span role="progressbar" aria-label="MScEng progress" aria-valuenow="70"><i></i></span>70%</div>
+    <small>currently: on exchange at UPV 😎</small>
+    <nav aria-label="Profile links">
+      <a href="https://www.linkedin.com/in/jwevc/"><i class="fab fa-linkedin"></i> LinkedIn</a>
+      <a href="https://github.com/JuiceAndTheJoe"><i class="fab fa-github"></i> GitHub</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About this site</a>
+    </nav>
+  </div>
+</section>
+<section class="road" aria-label="Explore my work">
+  <h1 class="hello-title" aria-label="Hi, I'm Juice!">
             <span class="hi">Hi, I'm</span>
             <span class="juice" aria-hidden="true"
               ><span style="--i: 0">J</span><span style="--i: 1">u</span
@@ -36,65 +35,47 @@
               ><span style="--i: 4">e</span><span class="bang">!</span></span
             >
           </h1>
-          <p class="endeavors">
-            Throughout the years, I have delved into a myriad of creative
-            endeavors, exploring the boundless realms of
-            <a class="text-link" href="/web/web.html">Web Development</a>,
-            <a
-              class="text-link"
-              href="https://www.c-print.se/post/characters-in-a-conference-members-of-an-audience"
-              >Contemporary Art</a
-            >,
-            <a class="text-link" href="video/gallery.html">Film Production</a>,
-            <a class="text-link" href="act.html">Acting</a>,
-            <a class="text-link" href="/Music/music.html">Music Production</a>,
-            <a class="text-link" href="/ML/ML.html">Machine Learning</a>,
-            <a class="text-link" href="/agentic/">Agentic Coding</a>,
-            <a class="text-link" href="/wikiquest/">Game UX Design</a>,
-            <a class="text-link" href="/space/space.html">Satellite Imagery</a>
-            and an array of many other captivating pursuits. It all comes
-            together at <a class="text-link" href="/node/">The Node</a>.
-          </p>
-        </div>
-
-        <div class="links">
-          <a
-            href="https://www.linkedin.com/in/jwevc/"
-            aria-label="LinkedIn"
-            style="--i: 0"
-            ><i class="fab fa-linkedin"></i
-          ></a>
-          <a
-            href="https://github.com/JuiceAndTheJoe"
-            aria-label="GitHub"
-            style="--i: 1"
-            ><i class="fab fa-github"></i
-          ></a>
-          <a
-            href="about.html"
-            title="About This Site"
-            aria-label="About this site"
-            style="--i: 2"
-            ><i class="fas fa-info-circle"></i
-          ></a>
-        </div>
-
-        <div class="progress-bar">
-          <div class="progress-container">
-            <p class="progress-description">
-              My journey to MScEng: <span id="progress">60%</span>
-            </p>
-
-            <div class="bar">
-              <div class="progress" style="width: 60%"></div>
-            </div>
-            <p class="current-status">
-              Bachelor's: GG EZ dubski - Locked in on the Master's grind, no
-              cap fr fr
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </body>
-</html>
+  <a class="mobile-profile" href="#profile">Jose Velásquez · About me ↓</a><p class="intro">I keep picking up new hobbies before I finish the last one.<br>Anyway, where to?</p>
+  <div class="map">
+    <nav id="routes" aria-label="Destinations">
+      <a href="/web/web.html" data-note="Pick a tarot card. You might end up flying a plane."><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#91dfff" d="M1 2h14v12H1z"/><path fill="#4659aa" d="M1 2h14v3H1z"/><path d="M6 7 3 9l3 2m4-4 3 2-3 2" fill="none"/></svg>Web Development</a>
+      <a href="video/gallery.html" data-note="Two DVDs. One bike. Several definitions of “final”."><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#455676" d="M1 6h14v8H1zM1 3l13-2 1 3L1 6z"/><path stroke="white" d="M4 3 6 5m2-3 2 2m-6 6h8"/></svg>Film Production</a>
+      <a href="/ML/ML.html" data-note="My first AI learned from nine fruits. See if you can fool it."><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#eee7d7" d="M1 1h14v11H1zM5 12h6v2h2v1H3v-1h2z"/><path fill="#569bea" d="M3 3h10v7H3z"/></svg>Machine Learning</a>
+      <a href="/Music/music.html" data-note="Guitar covers in three languages, plus a few unfinished experiments."><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#f46a9d" d="M5 3l9-2v11l-2 2H9v-3h3V5L7 6v7l-2 2H2v-3h3z"/></svg>Music Production</a>
+      <a href="/agentic/" data-note="A terminal full of side projects, from live events to a cozy inn."><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#262446" d="M1 2h14v12H1z"/><path stroke="#84ffa6" fill="none" d="m3 5 3 3-3 3m5 0h4"/></svg>Agentic Coding</a>
+      <a href="act.html" data-note="Step into the haunted theatre. I’m in the choir."><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#ed475e" d="M1 1h14v14h-5l2-7-4-4-4 4 2 7H1z"/><path stroke="#ffdf4f" d="M1 9h4m6 0h4M1 2h14"/></svg>Acting</a>
+      <a href="/wikiquest/" data-note="WikiQuest needs your help. Can you spare a guess?"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#b9a2ff" d="M4 4h8l2 2 1 7h-3l-2-3H6l-2 3H1l1-7z"/><path d="M3 7h4M5 5v4m5-1h1m1-2h1"/></svg>Game UX Design</a>
+      <a href="https://www.c-print.se/post/characters-in-a-conference-members-of-an-audience" data-note="A detour to C-print. Characters in a Conference, Members of an Audience."><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#ffb02e" d="M1 2h14v12H1z"/><path fill="#8deafa" d="M3 4h10v8H3z"/><path fill="#39ab6c" d="m3 11 4-5 3 3 1-1 2 3z"/></svg>Contemporary Art</a>
+      <a href="/space/space.html" data-note="Spin the globe and find the campus where I study."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#438af1"/><path stroke="none" fill="#90db65" d="M5 2h4v3H6v3H3L2 6zm4 6h5v3h-2v2H9z"/></svg>Satellite Imagery</a>
+      <a href="/node/" data-note="My bookmarks got out of hand. Now there’s a whole investigation."><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#fbd681" d="M2 3h12v11H2z"/><path fill="#ed5353" d="M6 1h4v3l2 3H4l2-3z"/><path d="M8 7v4"/></svg>The Node</a>
+    </nav>
+    <div class="hint"><span id="note">Pick a stop or let me take the wheel.</span>
+    <button id="random" hidden><span aria-hidden="true">⚄</span> Surprise me</button></div>
+  </div>
+</section>
+</main>
+<script>
+const routes=document.querySelector('#routes');
+const stops=Array.from(routes.children);
+const note=document.querySelector('#note');
+const promptText=note.textContent;
+const random=document.querySelector('#random');
+random.hidden=false;
+random.onclick=()=>{
+  const local=stops.filter(link=>link.origin===location.origin);
+  location.href=local[Math.floor(Math.random()*local.length)].href;
+};
+for(const [index,link] of stops.entries()){
+  link.onmouseenter=link.onfocus=()=>note.textContent=link.dataset.note;
+  link.onkeydown=e=>{
+    const columns=getComputedStyle(routes).gridTemplateColumns.split(' ').length;
+    const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[e.key];
+    if(!step)return;
+    e.preventDefault();
+    stops[(index+step+stops.length)%stops.length].focus();
+  };
+}
+routes.onmouseleave=()=>note.textContent=document.activeElement.dataset.note||promptText;
+routes.onfocusout=()=>note.textContent=promptText;
+</script>
+</body></html>
